@@ -1,0 +1,10 @@
+{
+  "about": "Site-wide settings. scripts/build.cjs reads this file and builds.json. Change a value, then run npm run build.",
+  "title": "Tideline Learning Studio: Selected Work",
+  "shortTitle": "Selected work",
+  "description": "Nine learning tools for schools and workplaces, each live and tested, with a case study on the problem, the decision, the build and the result.",
+  "siteUrl": "https://jettonmeador.github.io/portfolio/",
+  "allowSearchIndexing": false,
+  "github": "https://github.com/jettonmeador",
+  "lastUpdated": "2026-12-17"
+}

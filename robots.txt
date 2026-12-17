@@ -1,0 +1,7 @@
+# Search indexing is controlled by one setting: allowSearchIndexing in site.json.
+# It is false: every page carries <meta name="robots" content="noindex">.
+# Don't add Disallow here: crawlers have to read a page to see its noindex tag.
+User-agent: *
+Allow: /
+
+Sitemap: https://jettonmeador.github.io/portfolio/sitemap.xml

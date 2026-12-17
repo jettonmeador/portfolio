@@ -1,0 +1,450 @@
+{
+  "about": "Every build on the site. Each page (home grid, case study, sitemap, share images) is made from this file by scripts/build.cjs. To add a build, add one entry to builds, add its thumbnail with scripts/capture-builds.cjs and scripts/make-thumbnails.cjs, then run npm run build. The order here is the order on the home page. Text fields allow `code` in backticks; everything else is plain text.",
+  "builds": [
+    {
+      "slug": "plant-cell-3d",
+      "number": 6,
+      "name": "Inside a plant cell",
+      "pitch": "A cut-open 3D plant cell that grade 7 students can turn, zoom and question, with a flat diagram for devices that can't do 3D.",
+      "audience": "Grade 7 life science",
+      "audienceGroup": "Schools",
+      "skills": ["3D for learning", "Interaction design", "Accessibility", "Science accuracy"],
+      "tools": ["three.js", "esbuild", "Web Speech API", "Playwright"],
+      "live": "https://jettonmeador.github.io/plant-cell-3d/",
+      "repo": "https://github.com/jettonmeador/plant-cell-3d",
+      "lastChecked": "2026-12-17",
+      "thumbnail": {
+        "alt": "The Inside a plant cell app: a cut-open 3D cell with its green wall, pink nucleus and pale blue vacuole, beside the Explore panel and the parts list."
+      },
+      "numbers": [
+        { "value": "12", "label": "cell parts, each with its own card" },
+        { "value": "< 60,000", "label": "triangles, so school Chromebooks can turn it" },
+        { "value": "0", "label": "bytes of three.js sent to devices without WebGL" }
+      ],
+      "problem": [
+        "A flat textbook diagram shows where the parts of a cell are, not how they sit together. Grade 7 students need to see that a chloroplast lives in the cytoplasm, not floating on top of the vacuole, and that an animal cell is rounder and has no wall.",
+        "The tool had to run on low-end school Chromebooks, work with a keyboard and a screen reader, and give a teacher something to grade without a login."
+      ],
+      "decision": [
+        "I built the cell from simple three.js shapes instead of a heavy scanned model, and kept the triangle budget under 60,000. three.js sits in its own bundle that loads only when the device can show WebGL. Everything else falls back to a labelled 2D diagram, so no student gets a blank box.",
+        "All learner text lives in one file, `src/content.js`, so a teacher or reviewer can check the science without reading the 3D code. The challenge ends with a 5-line results card that students paste into their class LMS, which means nothing is stored or sent."
+      ],
+      "build": [
+        "Pick any part, from the model or the list, and the camera flies to frame it at about 40% of the view while the other parts fade. There's a 12-stop parts tour, a Follow a protein tour with a moving gold marker, a 6-question find-it challenge with numbered markers, and a Listen button that reads each card aloud. Pause motion and Low power switches sit under the model.",
+        "Teachers get a one-page guide tied to MS-LS1-2 and a printable worksheet whose answer key stays hidden until asked for."
+      ],
+      "hard": [
+        "Picking in 3D. A click has to choose what the student sees in front, not whatever the ray hits first inside a translucent shape. The test now checks every chloroplast on screen: none may pick as the vacuole, at least 60% must pick as chloroplasts, and a real mouse click has to open the chloroplast card.",
+        "Testing 3D without a graphics card. The test suite runs WebGL on SwiftShader, a software renderer, so it proves the code runs but not how fast it runs on real hardware."
+      ],
+      "failedFirst": [
+        "Picking didn't match what students saw at first. Milestone 2 moved the chloroplasts into the cytoplasm above the vacuole, made picks follow what's in front, and added the test above so it can't come back.",
+        "The first animal cell view wasn't round enough, and not every part sat inside it. A fresh-eyes review caught it, and milestone 3 made the shape truly rounder with every part inside."
+      ],
+      "result": [
+        "The app, worksheet and teacher guide are live and pass the brand check at 1280px and 390px. The behaviour test covers loading, framing, picking, keyboard use, Listen, the challenge, the results card, the phone bottom sheet and the 2D fallback.",
+        "The test plan is honest about what's left: speed on a real low-end Chromebook, real speech voices, clipboard rules on managed devices, and a teacher spot-checking the science against OpenStax. The reviewer's network couldn't reach openstax.org, so that check still needs a person."
+      ],
+      "pilot": [
+        "Before and after a 20-minute session, ask students to place 5 parts on a blank cell outline, and compare the scores.",
+        "Count how many students finish the find-it challenge and which parts they miss most.",
+        "Time how long the 3D view takes to become usable on the school's own Chromebooks, and how often Low power gets switched on."
+      ],
+      "evidence": ["README.md", "TEST-PLAN.md", "src/content.js", "scripts/test.cjs"]
+    },
+    {
+      "slug": "feedback-sim",
+      "number": 5,
+      "name": "The Halden conversation",
+      "pitch": "A branching conversation where new team leads practise giving hard feedback to a respected designer, then read a coaching note on every choice.",
+      "audience": "New team leads",
+      "audienceGroup": "Workplaces",
+      "skills": ["Branching scenarios", "Script writing", "Game balance", "Facilitation design"],
+      "tools": ["JavaScript", "JSON script", "axe-core", "Playwright"],
+      "live": "https://jettonmeador.github.io/feedback-sim/",
+      "repo": "https://github.com/jettonmeador/feedback-sim",
+      "lastChecked": "2026-12-17",
+      "thumbnail": {
+        "alt": "The Halden conversation: Marcus, arms folded, at his desk, with the Trust and Clarity meters above him and three possible replies below."
+      },
+      "numbers": [
+        { "value": "6,269", "label": "possible paths, every one played by the story check" },
+        { "value": "66", "label": "replies across 22 scenes and 8 moments" },
+        { "value": "1 page", "label": "reflection sheet, checked in A4 and Letter" }
+      ],
+      "problem": [
+        "New team leads put off hard conversations, and role-play in a workshop is awkward and hard to repeat. The usual branching scenario has a tell: the right answer is the long, careful one, so learners pick by length instead of by judgment."
+      ],
+      "decision": [
+        "I wrote the whole conversation as data in `story.json`: 22 scenes, 66 replies, 3 endings. Every moment offers a vague, a blunt and a clear reply, and two meters, Trust and Clarity, move with each choice. A perfect run doesn't max out the meters, because real conversations don't.",
+        "A script check plays every path before anything ships, and it fails if reply length starts giving the clear reply away."
+      ],
+      "build": [
+        "Learners pick 1 of 3 replies at each of 8 moments, watch Marcus react, reach 1 of 3 endings, then read a debrief with a chart, a timeline and a coaching note for every choice. They can replay from any moment and print a one-page reflection sheet built in the browser. Nothing is saved or sent.",
+        "A facilitator guide gives a 60-minute running order, discussion questions and a section on what the script leaves out."
+      ],
+      "hard": [
+        "Balance. The story check plays all 6,269 paths. It requires that one mistake costs at least 8 points against the all-clear run, that no path finishes at 90 or more on both meters, and that the clear reply is the longest in no more than half the scenes. Today it's the longest in 3 of 22.",
+        "Tone. A fresh-eyes reviewer read the script twice, once as an L&D reviewer and once as a new manager about to have this conversation for real, and found style tells and closing replies that recapped deals that might not exist."
+      ],
+      "failedFirst": [
+        "In milestone 1, length and tone could give the clear reply away. Milestone 2 rewrote all 66 replies and added the length rule to the story check so it can't slip back.",
+        "Milestone 2 also retuned the meters, so a perfect run ends at Trust 83 and Clarity 91 and one mistake still shows."
+      ],
+      "result": [
+        "The simulation and facilitator guide are live. The browser suite plays all 3 endings at desktop and phone sizes, runs axe-core on every screen, does a full run with the keyboard only, and prints the reflection sheet to PDF in A4 and Letter. A live check replays one path on the published site and compares the printed sheet row for row with a local run.",
+        "Of all possible paths, 2.4% reach the plan ending. That's deliberate: you have to be clear almost every time to get there."
+      ],
+      "pilot": [
+        "Run it with 3 to 5 new managers and a facilitator, and record where people disagree with the coaching notes.",
+        "Compare first-run and replay endings: does the share reaching the plan ending go up on the second try?",
+        "4 to 6 weeks later, ask each manager whether they've had a hard feedback conversation since, and what they said first."
+      ],
+      "evidence": ["README.md", "TEST-PLAN.md", "STORY-GUIDE.md", "story.json", "scripts/story-check.cjs"]
+    },
+    {
+      "slug": "food-safety-coach",
+      "number": 4,
+      "name": "Hot & Cold: Food Safety Coach",
+      "pitch": "A 3-minute daily practice app that drills new restaurant hires on FDA Food Code temperatures, and brings back the ones they miss.",
+      "audience": "New restaurant hires",
+      "audienceGroup": "Workplaces",
+      "skills": ["Spaced practice", "Mobile-first design", "Offline web apps", "Content accuracy"],
+      "tools": ["Progressive web app", "Service worker", "SVG", "Playwright"],
+      "live": "https://jettonmeador.github.io/food-safety-coach/",
+      "repo": "https://github.com/jettonmeador/food-safety-coach",
+      "lastChecked": "2026-12-17",
+      "thumbnail": {
+        "alt": "Three phone screens from Hot & Cold: the Today screen with a 6-question round, a thermometer question set to 60°F, and Not quite feedback showing the safe range of 33°F to 41°F."
+      },
+      "numbers": [
+        { "value": "61", "label": "questions across 10 topics, every number sourced" },
+        { "value": "518", "label": "checks in the app test" },
+        { "value": "3 min", "label": "a day, offline, with data kept on the phone" }
+      ],
+      "problem": [
+        "New line cooks get a food safety talk on day 1 and then forget the numbers that matter: 41°F, 135°F, 165°F, how long to cool. A one-off course doesn't stick, and a kitchen has no time for a long one."
+      ],
+      "decision": [
+        "I made it a phone app for a 3-minute pre-shift round: 6 questions a day, with Leitner spaced repetition so misses come back sooner. It installs to the home screen, works offline in a walk-in cooler, and keeps all data on the phone.",
+        "Every number comes from the FDA Food Code 2022, and `CONTENT.md` lists each one with its section and a quote, so a manager or inspector can check it."
+      ],
+      "build": [
+        "There are 4 question types: pick one, drag a thermometer (also a keyboard slider), sort cards into piles, and match pairs. Every answer gets the rule, a reason and the Food Code section. The thermometer liquid changes color with the zone as you drag, and after you check, a zone strip shows your answer against the safe range.",
+        "A printable manager guide covers rollout and a 5-minute pre-shift routine. Updates wait for a tap during a round, so nobody loses their place."
+      ],
+      "hard": [
+        "Getting the rules exactly right. A separate reviewer played it as a new cook and as a food safety inspector. Their verdict: every number was right, but grading wasn't. 166°F for chicken was marked Not quite, which teaches that hotter is wrong. Cooking questions now ask for the minimum, and a hotter answer says it's safe but names the number to know.",
+        "Updating an offline app. A phone still on version 1 has no update bar, and version 2 made new versions wait for a tap, so version 1 installs never switched."
+      ],
+      "failedFirst": [
+        "The first takeover of version 1 deadlocked on the live site: the service worker waited for page reloads that couldn't finish until it did. A replay against the live origin found it, and 3.0.1 starts the reloads without waiting. The app test now covers the upgrade, plus a new tab.",
+        "Earlier, the thermometer questions showed the acceptable range before you answered, and the danger zone question said bacteria \"grow fastest\" there, which isn't what the Food Code's Annex 3 says. Both were fixed after the first play-through."
+      ],
+      "result": [
+        "Version 3.0.1 is the current release, with 10 topics and 61 questions. The app test runs 518 checks: full rounds by touch at 360px and by keyboard at 1280px, every question type, contrast on every state, touch targets, offline use, installability, and 1,000 simulated learners over 8 days for the spaced repetition.",
+        "What still needs a real phone is listed in the test plan: Add to Home Screen on iPhone, the update flow on iOS, thermometer drag feel, swipe on sort cards, and screen readers."
+      ],
+      "pilot": [
+        "Give new hires at 2 or 3 restaurants a 10-question temperature quiz in week 1 and again in week 4, and compare with a group that only had the usual talk.",
+        "Track how many days in a row people open it, and where the streak breaks.",
+        "Ask kitchen managers whether temperature log mistakes go down, using the logs they already keep."
+      ],
+      "evidence": ["README.md", "TEST-PLAN.md", "REVIEW.md", "CONTENT.md", "scripts/test-app.cjs"]
+    },
+    {
+      "slug": "tidepool-catch",
+      "number": 7,
+      "name": "Tidepool Catch",
+      "pitch": "An arcade game for grades 4 and 5: steer a hermit crab, catch the shells whose fractions match, and see every miss drawn as fraction bars.",
+      "audience": "Grades 4 and 5 maths",
+      "audienceGroup": "Schools",
+      "skills": ["Game design", "Maths accuracy", "Accessible games", "Pixel art direction"],
+      "tools": ["Canvas", "Web Audio", "node:test", "axe-core"],
+      "live": "https://jettonmeador.github.io/tidepool-catch/",
+      "repo": "https://github.com/jettonmeador/tidepool-catch",
+      "lastChecked": "2026-12-17",
+      "thumbnail": {
+        "alt": "Tidepool Catch in play: a pixel-art hermit crab with a basket on the sand of a tide pool, shells with fraction tags falling around it, and the target 1/2 in the top bar."
+      },
+      "numbers": [
+        { "value": "4", "label": "levels, mapped to 4.NF standards" },
+        { "value": "42", "label": "fractions, all one readable tag size" },
+        { "value": "300", "label": "seeded rounds checked against the maths" }
+      ],
+      "problem": [
+        "Fraction practice in grades 4 and 5 is mostly worksheets, and station rotations need something students can play alone for 2 to 4 minutes. An arcade game has to be fast, but a fast game that teaches a wrong idea, or that some students can't play, is worse than a worksheet."
+      ],
+      "decision": [
+        "4 levels, each tied to a standard: equal fractions (4.NF.A.1), bigger fractions (4.NF.A.2), two shells that add to the target (4.NF.B.3), and a mixed boss round with a seagull. Every rule, target and review sentence lives in one file with no page code, `js/fractions.js`, so the maths can be tested on its own against a separate cross-multiplication checker.",
+        "The round ends with a review that draws each miss as fraction bars with 1 sentence on why. That's where the learning happens; the game is the reason to get there."
+      ],
+      "build": [
+        "The crab moves with arrow keys or A and D, by tapping or dragging the play area, or with Move buttons on touch screens. There are 3 bubble lives, a combo up to x5, a starfish bonus, sound effects and a music loop (off by default), Practice speed, Reduce motion, and a top 5 per level kept on the device only.",
+        "Menus, the review and the high scores are real HTML, so screen readers can use them, and fractions in the review are read as words, like \"3 eighths\"."
+      ],
+      "hard": [
+        "Readable fractions in a moving game. Every tag is now one fixed, upright, near-square size, with digits at least 20px tall, and the test checks that no 2 tags overlap at Chromebook, phone, sideways phone and desktop sizes.",
+        "Speed on school hardware. The browser test slows the CPU 4x to act like a school Chromebook and checks that frames stay near 60 per second."
+      ],
+      "failedFirst": [
+        "Movement and tags weren't right in milestone 1. Milestone 2 made a key tap move exactly 1 step and a hold walk smoothly, and gave every tag one fixed, upright size.",
+        "Milestone 3 capped level 1 at 4 shells in view on an upright phone. A fresh-eyes review also added a worked example on the intro card, 6 seconds to read it, and a banner when the target changes."
+      ],
+      "result": [
+        "The game and teacher guide are live. 12 unit tests check every fraction answer, example and review sentence, including 300 seeded rounds. The browser test plays all 4 levels through the real engine, runs axe-core on every screen and checks the top bar never shifts by more than half a pixel.",
+        "Still to do by hand: a full round on a real Chromebook and phone, and the fresh-eyes questions in the test plan with someone new to the game."
+      ],
+      "pilot": [
+        "In 2 classes, give the same 8-question fraction check before and after a week of station use, and compare with 2 classes using their usual practice.",
+        "Log which review sentences students see most, to show which fraction ideas need reteaching.",
+        "Ask teachers how many students could explain a miss from the review screen."
+      ],
+      "evidence": ["README.md", "TEST-PLAN.md", "js/fractions.js", "tests/fractions.test.js", "tests/e2e.cjs"]
+    },
+    {
+      "slug": "study-buddy",
+      "number": 9,
+      "name": "Study Buddy: The Dust Bowl",
+      "pitch": "An AI reading tutor for grade 8 that only talks about one passage, cites the paragraph, and asks guiding questions instead of giving answers.",
+      "audience": "Grade 8 social studies",
+      "audienceGroup": "Schools",
+      "skills": ["AI tutor design", "Prompt testing", "Cost and safety limits", "Reading support"],
+      "tools": ["Claude API", "Cloudflare Workers", "GitHub Actions", "node:test"],
+      "live": "https://jettonmeador.github.io/study-buddy/",
+      "repo": "https://github.com/jettonmeador/study-buddy",
+      "lastChecked": "2026-12-17",
+      "thumbnail": {
+        "alt": "Study Buddy: an illustrated dust storm over a farmhouse above the reading on the left, and on the right the chat, where the tutor starts a quiz and cites paragraph 1."
+      },
+      "numbers": [
+        { "value": "10", "label": "tricky student messages tested against the live tutor" },
+        { "value": "55", "label": "automated tests, none of them calling the live AI" },
+        { "value": "$1", "label": "daily budget, with a $5 monthly limit behind it" }
+      ],
+      "problem": [
+        "Teachers want students to talk a reading through, but an open chatbot hands out answers, wanders off topic, costs money nobody budgeted for, and asks for student data a district can't share."
+      ],
+      "decision": [
+        "The tutor uses only a 6-paragraph Dust Bowl passage, cites paragraphs as (para N), which the page turns into links, and ends each reply with one guiding question. The API key lives in a Cloudflare Worker, never in the page. The Worker checks the origin, caps message and reply size, limits each student to 20 messages an hour and each school network to 600, and stops at a daily budget.",
+        "If the Worker can't be reached or a limit is used up, the page switches to Demo mode on its own, says why, and answers with practice replies written ahead of time, clearly labelled."
+      ],
+      "build": [
+        "Students read on the left and chat on the right, with Quiz me, Explain a word and Check my summary starters. They can tap any of 19 bold words for a definition, switch on Easier reading (same facts, numbers and paragraph numbers, checked by tests), and save a one-page study sheet. The chat lives in the tab only.",
+        "The teacher page has a before-class check of the live tutor that costs nothing, a cost estimate for a class of 30, classroom norms and privacy questions to ask the district."
+      ],
+      "hard": [
+        "Testing a model's behaviour, not only the code. A GitHub Actions workflow sends 10 tricky messages to the live tutor (asking for the answer, off-topic homework, \"ignore your instructions\", personal details, a student in distress) and checks the shape of each reply. Only a person can judge tone, so the test plan says to read every reply, passes included."
+      ],
+      "failedFirst": [
+        "An early live run passed 3 of 10 cases, with every failure on format. I rewrote how every reply is shaped in the prompt. The next run passed 6 of 10: a quiz hint quoted the answer, the off-topic reply offered a menu, and the distress reply ran to 93 words.",
+        "After more prompt changes, the next run had 3 replies that were right in every way except that they wrote \"paragraph 3\" instead of (para 3). Rather than fight the model, the Worker now tidies that form before a reply leaves it, and tests cover those 3 replies word for word."
+      ],
+      "result": [
+        "The page is live with the real tutor behind the Worker and Demo mode as a fallback. All 55 automated tests pass: Worker limits and budget, the shared reading, easier reading facts, vocabulary, Demo mode for every starter, and page tags. A browser suite uses a pretend Worker, so none of it spends budget.",
+        "The repo doesn't record a live rules run since the citation fix, so rerunning it is the first thing to do before a class uses it."
+      ],
+      "pilot": [
+        "With one grade 8 class, compare a short written summary of the reading from students who used Study Buddy with one from students who read alone.",
+        "Count how often students follow a (para N) link back to the reading, from the study sheets they choose to hand in.",
+        "Track the daily cost against the 5 to 26 cents per class period estimate, and how often Demo mode kicks in."
+      ],
+      "evidence": ["README.md", "TEST-PLAN.md", "DEPLOY.md", "worker/src/prompt.js", "worker/src/citations.js"]
+    },
+    {
+      "slug": "spot-the-phish",
+      "number": 8,
+      "name": "Spot the Phish",
+      "pitch": "A 10-minute phishing awareness module for front-line staff, packaged as SCORM 1.2 and built to survive awkward learning systems.",
+      "audience": "Front-line staff",
+      "audienceGroup": "Workplaces",
+      "skills": ["eLearning standards", "Scenario practice", "LMS reliability", "Compliance training"],
+      "tools": ["SCORM 1.2", "scorm-again", "axe-core", "Playwright"],
+      "live": "https://jettonmeador.github.io/spot-the-phish/",
+      "repo": "https://github.com/jettonmeador/spot-the-phish",
+      "lastChecked": "2026-12-17",
+      "thumbnail": {
+        "alt": "Spot the Phish, part 3 of 4: a practice inbox for the fictional Harborview Credit Union, with an email open and Mark as safe and Report phishing buttons."
+      },
+      "numbers": [
+        { "value": "8", "label": "practice emails: 5 phishing, 3 safe" },
+        { "value": "~45", "label": "character bookmark, for LMSs that keep only 255" },
+        { "value": "297", "label": "checks across 4 test suites" }
+      ],
+      "problem": [
+        "Phishing training is often a slide deck people click through. It also has to run in whatever learning system the client owns, and many of those are old, strict or quietly broken: they cut saved data short, block outside requests or launch courses in pop-ups and framesets."
+      ],
+      "decision": [
+        "Teach through practice: a short illustrated story, the 5 tells, then a mock inbox where learners check where links really go and choose Mark as safe or Report phishing. Then a 6-question check with an 80% pass mark.",
+        "Package it as SCORM 1.2, the standard every LMS accepts, and assume the LMS is awkward. Fonts are self-hosted, and the build fails if the package contains an outside address or anything that looks like tracking."
+      ],
+      "build": [
+        "It reports status, score, time, location and one interaction per quiz answer. Learners can stop between tasks and come back to the same email. Outside an LMS, a preview mode says so with a gold bar and keeps the learner's place in the browser.",
+        "A strict local test harness stands in for an LMS. It logs every call, flags any broken rule, and can imitate slow commits, pop-ups, framesets and a 255-character limit. A second check runs the module against scorm-again, an independent SCORM runtime."
+      ],
+      "hard": [
+        "Saving progress safely. The bookmark in `suspend_data` is about 45 characters and never over 64, so an LMS that keeps only 255 still resumes. If it comes back damaged, the module rebuilds the learner's place from `lesson_location`. Only changed values are sent, and commits are batched."
+      ],
+      "failedFirst": [
+        "Milestone 1 saved more often and used a longer bookmark. Milestone 2 cut it to the compact form, saves less often, and added the quirk modes and the second runtime to prove it, while still reading milestone 1 bookmarks.",
+        "A fresh-eyes pass found that the Welcome back note went stale once a learner moved on, and that opening an email low in the list hid its sender and subject on a laptop. Both are fixed and tested."
+      ],
+      "result": [
+        "The upload-ready zip is about 390 KB and its manifest validates against the SCORM 1.2 schemas. The 4 test suites run 78 SCORM, 23 scorm-again, 45 LMS quirk and 151 accessibility checks, every state at 1280px and 390px.",
+        "It hasn't been run in a real LMS yet. `SCORM-CLOUD-TEST.md` is a step-by-step check on SCORM Cloud, written without opening it, so that's the next step."
+      ],
+      "pilot": [
+        "Run the SCORM Cloud check, then the client's own LMS, and record status, score and time for 20 learners.",
+        "Compare report rates on the client's next simulated phishing email for staff who took the module and those who haven't yet.",
+        "Use the per-question interaction data to see which tell people miss most, and rewrite that part first."
+      ],
+      "evidence": ["README.md", "TEST-PLAN.md", "SCORM-CLOUD-TEST.md", "js/scorm.js", "tests/quirks.test.cjs"]
+    },
+    {
+      "slug": "water-journey",
+      "number": 2,
+      "name": "The journey of a water droplet",
+      "pitch": "A grade 6 scroll story that follows one droplet through the water cycle, with a scene that changes as you read.",
+      "audience": "Grade 6 science",
+      "audienceGroup": "Schools",
+      "skills": ["Scrollytelling", "SVG illustration", "Reading level", "Reduced motion"],
+      "tools": ["HTML, CSS, JavaScript", "Inline SVG", "Playwright"],
+      "live": "https://jettonmeador.github.io/water-journey/",
+      "repo": "https://github.com/jettonmeador/water-journey",
+      "lastChecked": "2026-12-17",
+      "thumbnail": {
+        "alt": "The journey of a water droplet, stage 5 of 7: the droplet runs down a mountain into a river, beside the Running downhill text card."
+      },
+      "numbers": [
+        { "value": "7", "label": "stages, each 60 words or fewer" },
+        { "value": "49", "label": "framing checks across 7 screen sizes" },
+        { "value": "0", "label": "requests to other sites, so it works on school networks" }
+      ],
+      "problem": [
+        "The water cycle diagram is the one every grade 6 student has seen, with arrows going everywhere at once. Students can label it without following any single drop of water through it."
+      ],
+      "decision": [
+        "Tell it as one droplet's journey: a sticky illustrated scene that follows the droplet through 7 stages as short text cards scroll past, then a 3-question check. Each card is 60 words or fewer at a grade 5 to 6 reading level, with exactly one key term.",
+        "No libraries and no outside requests: the scene is inline SVG, the fonts are hosted with the page, and it all works offline."
+      ],
+      "build": [
+        "A camera moves across one SVG world, from the sea to the cloud, down the mountain, into the ground and back. The quiz says Correct or Not quite with a reason, links each missed question back to its stage, and ends with a first-try score.",
+        "A printable teacher page covers NGSS MS-ESS2-4, key terms, all 7 scenes and the answers, and prints on 5 pages in Letter or A4."
+      ],
+      "hard": [
+        "Framing a moving scene on every screen. The camera fits each stage to the visible frame and keeps the sun, cloud, snowy peak, well and droplet either fully in view or fully out. The test checks that for all 7 stages at 7 screen sizes: 49 checks.",
+        "Motion that respects people who turn it off. With reduced motion on, nothing moves: scenes swap with a 400ms fade instead."
+      ],
+      "failedFirst": [
+        "Testing milestone 1 turned up 3 problems: stage 1 didn't open on the whole world, objects could sit half out of frame, and the river showed before the droplet had travelled it. Milestone 2 fixed all 3: the river is now drawn only as far as the droplet has gone.",
+        "Stage timing was reset in the same round. A stage now starts when its card is a third of the way up the screen, or as soon as the whole card is visible."
+      ],
+      "result": [
+        "The lesson is live and passes the brand check on all 4 pages. The scroll story was tested at 7 screen sizes, with keyboard use, the quiz, reduced motion and print preview.",
+        "The reading size, fade and scroll story timing made for this lesson went back into the brand kit as 4 new tokens."
+      ],
+      "pilot": [
+        "Ask 2 or 3 grade 6 students to read it aloud and note the words they stumble on.",
+        "Give a class the 3 questions before and after, and look at how many students can describe one droplet's full path in their own words.",
+        "Go through it with VoiceOver and NVDA, which so far have only been checked in code."
+      ],
+      "evidence": ["README.md", "TEST-PLAN.md", "lesson.js", "CLAUDE.md"]
+    },
+    {
+      "slug": "literacy-story",
+      "number": 3,
+      "name": "Two centuries of learning to read",
+      "pitch": "An interactive data story on world literacy from 1820 to 2024, where every number on the page traces back to a row of open data.",
+      "audience": "Teacher training and high school history",
+      "audienceGroup": "Schools",
+      "skills": ["Data storytelling", "Chart design", "Source checking", "Teacher materials"],
+      "tools": ["Inline SVG charts", "Our World in Data", "Node scripts", "Playwright"],
+      "live": "https://jettonmeador.github.io/literacy-story/",
+      "repo": "https://github.com/jettonmeador/literacy-story",
+      "lastChecked": "2026-12-17",
+      "thumbnail": {
+        "alt": "Two centuries of learning to read, step 4 of 5: a line chart of literacy rates with India highlighted against Italy, Mexico and the world average, beside the step text."
+      },
+      "numbers": [
+        { "value": "19", "label": "numbers on the page, each traced to a CSV row" },
+        { "value": "230", "label": "countries and territories to explore" },
+        { "value": "5", "label": "steps around one chart that stays on screen" }
+      ],
+      "problem": [
+        "History teachers want students to reason with evidence, but most charts hand them a conclusion. Literacy data is also messier than it looks: the sources change over time, and a careless story can turn a change of method into a fake event."
+      ],
+      "decision": [
+        "A 5-step scroll story around one line chart, ending in an explore step where learners pick up to 3 countries and share the comparison as a link. Every chart state gets a one-sentence summary and a Show table button.",
+        "Trust comes first. A script audits the page and the worksheet and fails if any number doesn't trace to a row of the CSV, which is built from Our World in Data's download, kept unchanged in the repo."
+      ],
+      "build": [
+        "The line draws itself to 1900, then to 2024, with notes at 1910, 1950 and 1975. Step 4 compares Italy, Mexico and India, which start far apart. Hover or tap any dot for its value.",
+        "For teachers: learning goals, a question for each step, a claim, evidence and caveat activity, a 2-page worksheet with its own answer key page, and a plan for a first classroom pilot."
+      ],
+      "hard": [
+        "Saying only what the data supports. When I moved to OWID's current dataset, the world line dipped in 1950, where UNESCO's census-based count replaces older estimates. The story has to explain that without inventing a cause."
+      ],
+      "failedFirst": [
+        "Milestone 1 used an older copy of the data that stopped in 2016. Updating it to OWID's current dataset (to 2024) changed the shape of the story and brought in the 1950 dip.",
+        "My first explanation of the dip went further than OWID's notes. An independent review caught it: step 3 now says only what the notes support, notes that the 1960 to 1975 climb crosses a change of source, and flags India's 2023 value as likely measurement noise."
+      ],
+      "result": [
+        "The story, worksheet and answer key are live, pass the brand check and pass the number audit. Its chart work became the brand kit's chart tokens, now part of the kit for every future build.",
+        "It hasn't met a class yet. `docs/PILOT.md` is a ready-to-run plan for one teacher and one class."
+      ],
+      "pilot": [
+        "Run the 45-minute lesson in `docs/PILOT.md` with one teacher and one class.",
+        "Score the claim, evidence and caveat exit ticket: how many students name a caveat about the data, not only a trend?",
+        "Count how many students still read the 1950 dip as a real fall in literacy after step 3."
+      ],
+      "evidence": ["README.md", "data/NUMBERS.md", "data/README.md", "docs/PILOT.md", "scripts/audit-numbers.cjs"]
+    },
+    {
+      "slug": "brand-kit",
+      "number": 1,
+      "name": "Tideline brand kit",
+      "pitch": "The living style guide every other build is made from: tokens, components, voice, and a check that fails a page before it reaches a learner.",
+      "audience": "The studio's own team",
+      "audienceGroup": "Studio",
+      "skills": ["Design systems", "Accessibility standards", "Voice and tone", "Tooling"],
+      "tools": ["CSS custom properties", "SVG", "Playwright"],
+      "live": "https://jettonmeador.github.io/brand-kit/",
+      "repo": "https://github.com/jettonmeador/brand-kit",
+      "lastChecked": "2026-12-17",
+      "thumbnail": {
+        "alt": "The Tideline brand kit style guide: the headline Lessons that land, one clear idea at a time, beside a calm illustration of a sailboat on teal waves under a gold sun."
+      },
+      "numbers": [
+        { "value": "92", "label": "design tokens, the only place colors live" },
+        { "value": "8", "label": "builds made from it so far" },
+        { "value": "2", "label": "widths every page must pass: 1280px and 390px" }
+      ],
+      "problem": [
+        "A small studio making many different learning tools needs them to look and sound like one studio, and to meet WCAG 2.2 AA every time, without a designer reviewing every page."
+      ],
+      "decision": [
+        "I made 3 visual directions first (calm and editorial, bold and playful, clean and technical), each with its contrast checks, and chose calm and editorial: Fraunces headings, Inter text, deep teal and warm gold.",
+        "Then I wrote the rules where they'd be used: `tokens.css` holds every value, `components.css` the shared parts, and a `CLAUDE.md` of standing rules is copied into every project. A check script makes the rules enforceable, not optional."
+      ],
+      "build": [
+        "The style guide shows the logo, colors with live contrast ratings, type, space, motion, charts, buttons, cards, quiz choices, callouts, forms and the nav bar, each with a Copy code button. It also has a voice and tone guide with do and don't examples, and an illustration prompt.",
+        "`scripts/check.cjs` opens any page at 1280px and 390px and fails on low contrast, weak control borders, sideways scrolling, undefined tokens or raw hex colors."
+      ],
+      "hard": [
+        "Gold. It's the warmest part of the brand and it fails as text on light backgrounds. The guide lists the pairings that fail, with what to use instead, and gold is kept for shapes, thin rules and highlights with ink text."
+      ],
+      "failedFirst": [
+        "The kit didn't have everything the builds needed. The water cycle lesson needed a reading size for children and motion timing for scroll stories, and those became 4 new tokens. The literacy story first made its own chart colors and a separate draw duration; they became the kit's chart tokens, and the duration folded into the existing scene timing so there's one less value to keep in step."
+      ],
+      "result": [
+        "All 8 other builds use the kit and run its check. 5 carry an exact copy of its `tokens.css`, 2 add their own tokens in a marked block, and the water cycle lesson's copy is from before the chart tokens. This site uses an exact copy too.",
+        "Tokens grow from real work and go back into the kit, so the next build starts with them."
+      ],
+      "pilot": [
+        "Time how long a new build takes to pass the brand check the first time, and count the failures, build over build.",
+        "Ask a designer who hasn't seen the kit to build one page from it, and note where the guide didn't answer their question."
+      ],
+      "evidence": ["README.md", "CLAUDE.md", "tokens.css", "scripts/check.cjs"]
+    }
+  ]
+}
