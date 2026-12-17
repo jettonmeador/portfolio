@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jettonmeador.github.io/portfolio/sitemap.xml
+Sitemap: https://portfolio.vibecodingforeducators.com/sitemap.xml

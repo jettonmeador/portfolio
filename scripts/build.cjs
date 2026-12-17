@@ -37,6 +37,10 @@ function srcset(slug, prefix, widths) {
   return widths.map(w => `${prefix}img/work/${slug}-${w}.webp ${w}w`).join(', ');
 }
 // Cards stop at 1024px wide, so a 3x phone doesn't fetch the 1600px file for a small card.
+// On screens up to 700px wide, cards and case study heroes show the tighter 4:3 phone crop.
+function phoneSource(b, prefix) {
+  return `<picture><source media="(max-width: 700px)" srcset="${PHONE_SIZES.map(w => `${prefix}img/work/${b.slug}-phone-${w}.webp ${w}w`).join(', ')}" sizes="calc(100vw - 32px)" width="1200" height="900">`;
+}
 function thumb(b, prefix, sizes, { eager = false, cls = '', widths = THUMB_SIZES } = {}) {
   return `<img class="${cls}" src="${prefix}img/work/${b.slug}-1024.webp" srcset="${srcset(b.slug, prefix, widths)}" sizes="${sizes}" width="1600" height="1000" alt="${esc(b.thumbnail.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 }
@@ -152,6 +156,7 @@ function footer(prefix) {
     </div>
     <ul class="site-foot__links tl-small">
       <li><a href="${prefix}index.html#work">Selected work</a></li>
+      <li><a href="${prefix}index.html#contact">Contact</a></li>
       <li><a href="${prefix}credits.html">Credits</a></li>
       <li><a href="${site.github}">GitHub</a></li>
     </ul>
@@ -185,7 +190,7 @@ const capital = s => s[0].toUpperCase() + s.slice(1);
 
 function card(b, i) {
   return `<li class="work-card">
-  <div class="work-card__media"><picture><source media="(max-width: 700px)" srcset="${PHONE_SIZES.map(w => `img/work/${b.slug}-phone-${w}.webp ${w}w`).join(', ')}" sizes="calc(100vw - 32px)" width="1200" height="900">${thumb(b, '', '(min-width: 1100px) 360px, (min-width: 701px) 46vw, 92vw', { eager: i < 1, cls: 'work-card__img', widths: [640, 1024] })}</picture></div>
+  <div class="work-card__media">${phoneSource(b, '')}${thumb(b, '', '(min-width: 1100px) 360px, (min-width: 701px) 46vw, 92vw', { eager: i < 1, cls: 'work-card__img', widths: [640, 1024] })}</picture></div>
   <p class="work-card__kicker">${esc(b.audience)}</p>
   <h3 class="work-card__title"><a class="work-card__link" href="work/${b.slug}.html">${esc(b.name)}</a></h3>
   <p class="work-card__pitch">${esc(b.pitch)}</p>
@@ -214,7 +219,7 @@ function home() {
   <div class="wrap hero__inner">
     <p class="tl-label">Tideline Learning Studio · Selected work</p>
     <h1 id="hero-h" class="tl-display hero__title">Learning tools that do <em>one thing</em> well.</h1>
-    <p class="tl-lead hero__lead">${capital(countWord(builds.length))} working builds for schools and workplaces: a 3D cell, a branching conversation, a game, an AI tutor and more. Each one is live, tested and written up honestly, including what failed first.</p>
+    <p class="tl-lead hero__lead">I design and build learning tools for schools and workplaces. Here are ${builds.length}, from a 3D cell to an AI tutor: each one live, tested and written up with what failed first.</p>
     <p class="hero__cta"><a class="tl-btn tl-btn--primary" href="#work">See the work ${icon.arrowRight}</a></p>
   </div>
   <div class="hero-art">${heroArt()}</div>
@@ -224,7 +229,7 @@ function home() {
   <div class="wrap">
     <div class="section__head">
       <h2 id="work-h" class="tl-h2">Selected work</h2>
-      <p class="section__intro">${capital(groupLine)}. Choose one to read its case study: the problem, the decision, the build and the result.</p>
+      <p class="section__intro">${capital(groupLine)}. Each case study covers the problem, the decision, the build and the result.</p>
     </div>
     <ul class="work-grid" role="list">
 ${builds.map(card).join('\n')}
@@ -252,7 +257,7 @@ ${PRINCIPLES.map(([t, d], i) => `      <li class="how__item"><span class="how__n
       <p class="about__lead">Tideline Learning Studio is the name I build under: a small learning design studio for teachers, instructional designers and corporate trainers.</p>
       <p>The studio, its clients and their learners are fictional, so these are sample projects. The code, the tests and the live builds are real, and so is every number in the case studies. None of the builds has met real learners yet, so instead of results I haven’t got, each case study says what I’d measure in a pilot.</p>
       <p>This site is built the same way as the work: 3 small data files, no frameworks, and the studio’s brand check at laptop and phone sizes. All the code is <a href="${site.github}">on GitHub</a>.</p>
-      <p class="about__contact"><span class="tl-label">Contact</span> To talk about a project or any of these builds, start with <a href="${site.github}">my GitHub profile</a>.</p>
+      <p class="about__contact" id="contact"><span class="tl-label">Contact</span> To talk about a project or any of these builds, start with <a href="${site.github}">my GitHub profile</a>.</p>
     </div>
   </div>
 </section>`,
@@ -273,7 +278,7 @@ function caseStudy(b, i) {
     title: `${b.name}: a case study · Tideline Learning Studio`,
     description: b.pitch,
     image: `img/share/${b.slug}.jpg`,
-    imageAlt: `${b.name}, a Tideline Learning Studio case study. ${b.thumbnail.alt}`,
+    imageAlt: `${b.name}, a Tideline Learning Studio case study: the title and one-line pitch beside a screenshot of the build.`,
     type: 'article',
     current: 'case',
     body: p => `<article class="case">
@@ -289,7 +294,7 @@ function caseStudy(b, i) {
   </header>
 
   <figure class="wrap case__figure">
-    <div class="case__frame">${thumb(b, p, '(min-width: 1200px) 1100px, 94vw', { eager: true, cls: 'case__img' })}</div>
+    <div class="case__frame">${phoneSource(b, p)}${thumb(b, p, '(min-width: 1200px) 1100px, 94vw', { eager: true, cls: 'case__img' })}</picture></div>
     <figcaption class="tl-small">Captured from a local run of the build’s own code, ${longDate(b.captured)}.</figcaption>
   </figure>
 
@@ -307,8 +312,7 @@ ${b.numbers.map(n => `      <div class="case__number"><dt>${esc(n.label)}</dt><d
         <div><dt>Tools</dt><dd>${b.tools.map(esc).join(', ')}</dd></div>
         <div><dt>Live build</dt><dd><a href="${b.live}">${esc(shortUrl(b.live))}</a></dd></div>
         <div><dt>Code</dt><dd><a href="${b.repo}">${esc(shortUrl(b.repo))}</a></dd></div>
-        <div><dt>Facts checked</dt><dd>${longDate(b.factsChecked)}</dd></div>
-        <div><dt>Links checked</dt><dd>${longDate(b.lastChecked)}</dd></div>
+        <div><dt>Last checked</dt><dd>${b.factsChecked === b.lastChecked ? `${longDate(b.lastChecked)}: facts and links` : `Facts ${longDate(b.factsChecked)}; links ${longDate(b.lastChecked)}`}</dd></div>
       </dl>
     </aside>
 
@@ -326,6 +330,14 @@ ${b.numbers.map(n => `      <div class="case__number"><dt>${esc(n.label)}</dt><d
           <p>There are no real learner results yet: this is a sample build for a fictional studio. A first pilot would measure:</p>
           <ul>${b.pilot.map(x => `<li>${text(x)}</li>`).join('')}</ul>
         </div>`)}
+      <section class="case__cta" aria-labelledby="cta-h">
+        <h2 id="cta-h" class="case__cta-title">Want something like this for your school or team?</h2>
+        <p>Try the live build first. Then get in touch through my GitHub profile: tell me who the learners are and the one thing they need to get better at.</p>
+        <div class="tl-btn-group">
+          <a class="tl-btn tl-btn--primary" href="${b.live}">Open the live build ${icon.external}</a>
+          <a class="tl-btn tl-btn--secondary" href="${site.github}">Get in touch on GitHub</a>
+        </div>
+      </section>
       <p class="case__sources tl-small">Written from the repo’s own files: ${b.evidence.map(f => `<a href="${blob(f)}"><code>${esc(f)}</code></a>`).join(', ')}, and its commit history.</p>
     </div>
   </div>

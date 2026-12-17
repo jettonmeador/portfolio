@@ -31,8 +31,8 @@ const PHONE_SIZES = [640, 960], PHONE_RATIO = 4 / 3;
 // Phone crops, as fractions of the 16:10 image: left edge, top edge, width.
 // The height follows from the 4:3 shape. Aim for the part that tells the story.
 const PHONE_CROPS = {
-  'plant-cell-3d':     { x: 0.01, y: 0.26, w: 0.60 },  // the cut-open cell
-  'feedback-sim':      { x: 0.08, y: 0.15, w: 0.70 },  // Marcus and his line
+  'plant-cell-3d':     { x: 0.06, y: 0.27, w: 0.53 },  // the cut-open cell
+  'feedback-sim':      { x: 0.065, y: 0.09, w: 0.74 },  // Marcus and his line
   'food-safety-coach': { x: 0.36, y: 0.14, w: 0.61 },  // the thermometer and the feedback screens
   'tidepool-catch':    { x: 0.06, y: 0.08, w: 0.76 },  // the target fraction and the reef
   'study-buddy':       { x: 0.51, y: 0.15, w: 0.47 },  // the tutor panel

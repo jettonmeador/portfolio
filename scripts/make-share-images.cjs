@@ -5,7 +5,7 @@
     node scripts/make-share-images.cjs
 
   Writes img/share/home.jpg and img/share/<slug>.jpg (1200 × 630) from
-  builds.json, the thumbnails and the site's own CSS, so they match the
+  builds.json, site.json (the address printed on each image), the thumbnails and the site's own CSS, so they match the
   pages. Run after adding a build or changing a thumbnail.
 */
 const fs = require('fs');
@@ -17,6 +17,7 @@ const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.json'), 'utf8'));
 const { builds } = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds.json'), 'utf8'));
 const OUT = path.join(ROOT, 'img', 'share');
 fs.mkdirSync(OUT, { recursive: true });
+const HOST = new URL(site.siteUrl).host + new URL(site.siteUrl).pathname.replace(/\/$/, ''); // the address, shown on every image
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '\u2019');
 
 // The hero illustration, taken from the built home page so there's one source.
@@ -37,6 +38,8 @@ const frame = (body) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf
   .share__shot { position: absolute; left: 540px; top: var(--tl-space-7); width: 760px; border: var(--tl-border-hairline) solid var(--tl-border); border-radius: var(--tl-radius-lg); overflow: hidden; background: var(--tl-bg-raised); }
   .share__shot img { display: block; width: 100%; }
   .share__rule { position: absolute; left: var(--tl-space-7); bottom: var(--tl-space-6); width: 56px; height: var(--tl-border-accent); background: var(--tl-accent); }
+  .share__url { position: absolute; left: calc(var(--tl-space-7) + 56px + var(--tl-space-4)); bottom: calc(var(--tl-space-6) - 0.7em); margin: 0; font-size: var(--tl-text-sm); font-weight: var(--tl-weight-medium); color: var(--tl-text-muted); }
+  .share__url--home { position: static; margin: 0; font-size: var(--tl-text-md); }
   .share__art { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; }
   .share__art svg { width: 100%; height: 100%; display: block; }
   .share__grid { position: absolute; left: 560px; top: var(--tl-space-7); width: 600px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--tl-space-4); }
@@ -49,6 +52,7 @@ const pages = [
       <img class="logo" src="assets/logo-lockup.svg" alt="">
       <p class="tl-label share__label" style="margin-top: var(--tl-space-7)">${esc(site.shortTitle)}</p>
       <h1 class="share__title">Learning tools that do <em style="color: var(--tl-color-teal)">one thing</em> well.</h1>
+      <p class="share__url share__url--home">${esc(HOST)}</p>
     </div>
     <div class="share__grid">${builds.slice(0, 4).map(b => `<img src="img/work/${b.slug}-640.webp" alt="">`).join('')}</div>
     <div class="share__art">${art}</div>
@@ -62,6 +66,7 @@ const pages = [
     </div>
     <div class="share__shot"><img src="img/work/${b.slug}-1024.webp" alt=""></div>
     <div class="share__rule"></div>
+    <p class="share__url">${esc(HOST)}</p>
   </div>`)]),
 ];
 

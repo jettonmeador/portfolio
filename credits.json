@@ -137,7 +137,7 @@
     {
       "id": "made",
       "title": "Illustrations and sound",
-      "intro": "What each build's pictures and sounds are, and where the repo doesn't say who made them.",
+      "intro": "What each build's pictures and sounds are, and how they were made.",
       "items": [
         {
           "name": "Drawn in code",
@@ -155,17 +155,19 @@
         },
         {
           "name": "Marcus and the meeting room",
-          "what": "Painted illustrations, cut out with rembg (MIT) by `tools/prepare_art.py`. The repo keeps the source images but doesn't record who made them.",
-          "license": "Not recorded in the repo",
-          "usedIn": ["feedback-sim"],
-          "gap": true
+          "url": "https://gemini.google.com/",
+          "by": "Made with Google Gemini from my prompts, then edited with Claude Code.",
+          "what": "Painted illustrations of Marcus and the meeting room. The edits cut Marcus out of his background with rembg (MIT), using `tools/prepare_art.py`; the repo keeps the source images.",
+          "license": "Generated with Google Gemini, under Google's terms",
+          "usedIn": ["feedback-sim"]
         },
         {
           "name": "Pixel art sprites and tide pool background",
-          "what": "Cut from an art sheet at native size. The repo doesn't record who made the art sheet.",
-          "license": "Not recorded in the repo",
-          "usedIn": ["tidepool-catch"],
-          "gap": true
+          "url": "https://gemini.google.com/",
+          "by": "Made with Google Gemini from my prompts, then edited with Claude Code.",
+          "what": "The hermit crab, the shells and the tide pool background. The edits cut each sprite from the art sheet at its native pixel size, so the pixels stay crisp.",
+          "license": "Generated with Google Gemini, under Google's terms",
+          "usedIn": ["tidepool-catch"]
         }
       ]
     },

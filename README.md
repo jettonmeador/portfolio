@@ -2,7 +2,9 @@
 
 A portfolio of nine learning tools built for Tideline Learning Studio, a fictional learning design studio. Each build has a case study: the problem, the decision, the build (with what was hard and what failed first) and the result, with what a pilot would measure.
 
-**Address:** https://jettonmeador.github.io/portfolio/ (GitHub Pages, from `main`, root folder).
+**Address:** https://portfolio.vibecodingforeducators.com/ (GitHub Pages, published from `main`, root folder, with the custom domain set by the `CNAME` file). The old address, `jettonmeador.github.io/portfolio/`, redirects there. See [DOMAIN.md](DOMAIN.md).
+
+**Search indexing is off** for now: every page carries `noindex`. See [Turn on search indexing](#turn-on-search-indexing).
 
 No frameworks and no build tools beyond Node: the pages are plain HTML generated from three data files (`builds.json`, `site.json`, `credits.json`).
 
@@ -40,29 +42,36 @@ No frameworks and no build tools beyond Node: the pages are plain HTML generated
 
 ## Link check
 
-`scripts/check-links.cjs` checks every live address and repo in `builds.json`. Each build whose 2 links work gets today's date in `lastChecked` (shown as "Links checked" on its case study). If anything is broken, it lists the build, the link, the address and the problem, and exits with an error.
+`scripts/check-links.cjs` checks every live address and repo in `builds.json`. Each build whose 2 links work gets today's date in `lastChecked` . If anything is broken, it lists the build, the link, the address and the problem, and exits with an error. Each case study shows the date under "Last checked".
 
 - **Weekly:** `.github/workflows/check-links.yml` runs it every Monday at 06:17 UTC (and on demand from the Actions tab), rebuilds the pages and commits the new dates to `main`. A broken link fails the run, and GitHub emails you about failed runs. The list is in the run's summary.
 - **Locally:** `npm run links` checks the real addresses. `npm run test:links` tests the checker itself against a local server with one deliberately broken link, without contacting any real site.
 
 The other two dates per build are set by hand: `factsChecked` (when the case study was last checked against the repo) and `captured` (when the thumbnail was taken).
 
-## Your own domain
+## The domain
 
-See [DOMAIN.md](DOMAIN.md): the DNS records, the GitHub Pages custom domain setting, Enforce HTTPS, and what changes for `robots.txt` and the sitemap.
+The site is on `portfolio.vibecodingforeducators.com`. [DOMAIN.md](DOMAIN.md) records what was set up (the DNS record and the `CNAME` file), what to check in Settings → Pages (the domain and Enforce HTTPS), how `robots.txt` and the sitemap work at the domain root, and how to undo or move it. Don't delete the `CNAME` file: the next deploy would drop the domain.
+
+Every absolute address (canonical links, share tags, the address on the share images, the sitemap and `robots.txt`) comes from `siteUrl` in `site.json`. To change the address, change it there and in `CNAME`, then run `npm run build && npm run share && npm test`.
 
 ## Turn on search indexing
 
 Set `"allowSearchIndexing": true` in `site.json`, then `npm run build`. That removes the `noindex` tag from every page. `sitemap.xml` and `robots.txt` are already in place.
 
-One thing to know: search engines read `robots.txt` only at the root of a domain. While the site lives at `jettonmeador.github.io/portfolio/`, its `robots.txt` isn't the one they read, so submit `https://jettonmeador.github.io/portfolio/sitemap.xml` in Google Search Console instead. On its own domain, both files work as they are.
+On its own subdomain, the site's `robots.txt` is the one search engines read, and it names the sitemap, so they find every page on their own. Adding the domain in Google Search Console is still worth doing, to see what gets indexed.
 
 ## Checks
 
 ```bash
-npm install          # Playwright, once
-npm test             # build, link checker test, site checks, then the brand check at 1280px and 390px
+npm install
 ```
+
+```bash
+npm test
+```
+
+`npm test` builds the site, tests the link checker, runs the site checks, then the brand check at 1280px and 390px. `npm run shots` saves laptop and phone screenshots to look at. [TEST-PLAN.md](TEST-PLAN.md) lists everything that's checked automatically, and what to check by hand on a phone, with a keyboard, with a screen reader and after the domain change.
 
 ## Files
 
@@ -70,14 +79,16 @@ npm test             # build, link checker test, site checks, then the brand che
 | --- | --- |
 | `builds.json` | All nine builds and their case studies |
 | `credits.json` | Typefaces, code, data, services and tools the builds use, with licences |
-| `site.json` | Title, address, GitHub link, last updated date, and `allowSearchIndexing` |
+| `site.json` | Title, address (`siteUrl`), GitHub link, last updated date, and `allowSearchIndexing` |
 | `index.html`, `work/*.html`, `credits.html`, `CREDITS.md`, `404.html`, `sitemap.xml`, `robots.txt` | Generated by `scripts/build.cjs`. Don't edit by hand |
 | `site.css` | Site styles (tokens only) and font loading |
 | `tokens.css`, `components.css`, `scripts/check.cjs`, `assets/`, `favicon.*` | Copied unchanged from the Tideline brand kit |
 | `fonts/` | Fraunces and Inter, self-hosted, with their SIL Open Font Licenses |
 | `img/work/` | Thumbnails, WebP at 640, 1024 and 1600px wide, plus 4:3 phone crops at 640 and 960 |
-| `img/share/` | Link-preview images, 1200 × 630 |
+| `img/share/` | Link-preview images, 1200 × 630, with the site address printed on each |
 | `scripts/` | Build, capture, thumbnails, share images, screenshots, link check and checks |
 | `.github/workflows/check-links.yml` | The weekly link check |
-| `DOMAIN.md` | How to move the site to your own domain |
+| `CNAME` | The custom domain, read by GitHub Pages. Keep it |
+| `DOMAIN.md` | The custom domain: what was done, what to check, how to undo or move it |
+| `TEST-PLAN.md` | Automatic checks, hand checks and how to run them |
 | `CLAUDE.md` | Brand rules and this project's rules |

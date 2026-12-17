@@ -15,7 +15,7 @@ const full = args.includes('--full');
 let pages = args.filter(a => !a.startsWith('--'));
 if (!pages.length) {
   const { builds } = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds.json'), 'utf8'));
-  pages = ['index.html', ...builds.map(b => `work/${b.slug}.html`), '404.html', 'missing/page'];
+  pages = ['index.html', 'credits.html', ...builds.map(b => `work/${b.slug}.html`), '404.html', 'missing/page'];
 }
 fs.mkdirSync(out, { recursive: true });
 (async () => {
@@ -31,6 +31,8 @@ fs.mkdirSync(out, { recursive: true });
       if (full) {
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
         await page.waitForLoadState('networkidle');
+        // Wait until every image has decoded, so lazy ones aren't blank in the shot.
+        await page.evaluate(() => Promise.all([...document.images].map(i => (i.complete && i.naturalWidth) ? null : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); setTimeout(r, 5000); }))));
       }
       const name = rel.replace(/[\/]/g, '_').replace('.html', '');
       await page.screenshot({ path: path.join(out, `${name}-${w}.png`), fullPage: full });

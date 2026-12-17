@@ -82,7 +82,8 @@ The studio's portfolio: a home page, a case study for each build, a Credits page
 | `site.css` | Site styles and the self-hosted fonts. Tokens only. |
 | `scripts/capture-builds.cjs`, `scripts/make-thumbnails.cjs` | Screenshot each build from a local clone (never the live site), then make the WebP thumbnails in `img/work/`. |
 | `scripts/check-links.cjs`, `scripts/test-check-links.cjs` | The link checker (updates `lastChecked`) and its local test. `.github/workflows/check-links.yml` runs it weekly. |
-| `DOMAIN.md` | Moving the site to a custom domain. Never add a `CNAME` file by hand. |
+| `CNAME`, `DOMAIN.md` | The custom domain (`portfolio.vibecodingforeducators.com`) and how it was set up. `CNAME` must match the host in `siteUrl`; `verify.cjs` checks this. Don't delete it. |
+| `TEST-PLAN.md` | What's tested automatically and what to check by hand. Keep it in step with `verify.cjs`. |
 | `scripts/make-share-images.cjs` | The 1200 × 630 link-preview images in `img/share/`. |
 | `scripts/verify.cjs` | Site checks (data, tags, links, headings, weight, motion, 404), then the brand check on every page. `npm test` runs the build and this. |
 | `scripts/screenshots.cjs` | Laptop and phone screenshots of every page, to look at by eye. |
@@ -94,12 +95,12 @@ Project rules on top of the brand rules:
 - Text fields in `builds.json` are plain text with `code` in backticks. Straight quotes become curly ones in the build.
 - Thumbnails are the stars: 16:10, from a local run, in the state that tells the build's story. Cards use the 640 and 1024 widths; case studies add 1600. On phones (700px and under) cards use a 4:3 crop set in `PHONE_CROPS`; one alt text must be true for both. Budgets are in `scripts/verify.cjs`.
 - Three dates per build: `lastChecked` belongs to the link checker, `factsChecked` changes only when the case study is re-checked against the repo, `captured` only when the thumbnail is retaken.
-- Credits name projects and organisations, not people; keep the site free of personal names. Anything a repo doesn't record (who made an artwork) is marked "Not recorded", never guessed.
+- Credits name projects and organisations, not people; keep the site free of personal names. Anything a repo doesn't record is marked with `gap: true` (shown as "Not recorded"), never guessed. The Halden and Tidepool art was made with Google Gemini from the designer's prompts, then edited with Claude Code.
 - Never contact the live sites from a working session: the link checker runs against real addresses only in GitHub Actions or when asked.
 - Fonts are self-hosted (`fonts/`, SIL OFL) instead of the Google Fonts snippet: fewer connections on a phone, and no third-party requests.
 - Teal and gold sparingly: gold for the sun, the shells in the hero, accent rules and the current nav item.
 - The hero illustration is generated in `scripts/build.cjs` (`heroArt()`), colored by classes in `site.css`. It drifts slowly only when the visitor hasn't asked for reduced motion.
-- All links are relative, so the site works at any address. `404.html` is the exception: GitHub Pages serves it at any depth, so it sets its base to the site path from `site.json`.
+- All links are relative, so the site works at any address. `404.html` is the exception: GitHub Pages serves it at any depth, so it sets its base to the site path from `site.json` (`/` on the custom domain). Absolute addresses (canonical, Open Graph, sitemap, robots.txt, the address on share images) all come from `siteUrl`; after changing it run `npm run build && npm run share`.
 - While `allowSearchIndexing` is false, every page has `<meta name="robots" content="noindex">`. `robots.txt` never disallows anything, because crawlers have to read a page to see its noindex tag.
-- Run `npm test` and look at `npm run shots` (laptop and phone) before saying work is done.
+- Run `npm test` and look at `npm run shots` (laptop and phone) before saying work is done. `TEST-PLAN.md` lists the hand checks.
 - Save finished milestones to `main`.

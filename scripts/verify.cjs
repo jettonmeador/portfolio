@@ -15,6 +15,7 @@
   3. Reduced motion stops the hero illustration.
   4. A missing address deep in the site still gets the styled 404 page.
   5. sitemap.xml lists every page except the 404, and robots.txt points to it.
+  6. The CNAME file matches the host in siteUrl, and no page points to the old address.
   Then it runs the brand kit's own check (scripts/check.cjs) on every page.
 */
 const fs = require('fs');
@@ -64,6 +65,21 @@ const expected = [SITE, `${SITE}credits.html`, ...builds.map(b => `${SITE}work/$
 ok(expected.every(u => locs.includes(u)) && locs.length === expected.length, `sitemap lists the ${expected.length} pages and not the 404`);
 const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
 ok(robots.includes(`Sitemap: ${SITE}sitemap.xml`) && !/^Disallow:\s*\/\s*$/m.test(robots), 'robots.txt points to the sitemap and blocks nothing');
+
+// ---------- 6. Custom domain ----------
+console.log('\nCustom domain');
+{
+  const u = new URL(SITE);
+  const cname = exists('CNAME') ? fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim() : '';
+  if (u.hostname.endsWith('.github.io')) ok(!cname, `no CNAME file while the site is on ${u.hostname}`);
+  else {
+    ok(cname === u.hostname, `CNAME holds ${u.hostname}, the host in siteUrl${cname && cname !== u.hostname ? ` (it holds ${cname})` : ''}`);
+    ok(u.protocol === 'https:' && u.pathname === '/', 'siteUrl is https at the root of the domain');
+  }
+  const stale = ['index.html', 'credits.html', 'CREDITS.md', '404.html', 'sitemap.xml', 'robots.txt', ...builds.map(b => `work/${b.slug}.html`)]
+    .filter(f => fs.readFileSync(path.join(ROOT, f), 'utf8').includes('jettonmeador.github.io/portfolio'));
+  ok(u.hostname.endsWith('.github.io') || !stale.length, `no page still points to the old github.io address${stale.length ? `: ${stale.join(', ')}` : ''}`);
+}
 
 (async () => {
   const srv = await start();
