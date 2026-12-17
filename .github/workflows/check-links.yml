@@ -1,0 +1,57 @@
+# Weekly check of every live build and repo address in builds.json.
+# Builds whose links work get today's date in lastChecked; the site is rebuilt
+# and the new dates are saved to main. If any link is broken, the run fails
+# and lists it (in the log and on the run's summary page).
+name: Check links
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'   # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test the checker against a local server
+        run: node scripts/test-check-links.cjs
+
+      - name: Check every live address and repo
+        id: links
+        continue-on-error: true
+        run: node scripts/check-links.cjs
+
+      - name: Rebuild the pages with the new dates
+        run: node scripts/build.cjs
+
+      - name: Save the new dates
+        run: |
+          if git diff --quiet; then
+            echo "No dates changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A builds.json index.html credits.html CREDITS.md 404.html work sitemap.xml robots.txt
+          git commit -m "Update link check dates"
+          git push
+
+      - name: Fail if any link is broken
+        if: steps.links.outcome == 'failure'
+        run: |
+          echo "::error::Some links in builds.json are broken. See the 'Check every live address and repo' step or the run summary for the list."
+          exit 1

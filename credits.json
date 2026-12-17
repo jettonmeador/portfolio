@@ -1,0 +1,188 @@
+{
+  "about": "Everything the nine builds and this site use that the studio didn't make, plus what each build made itself. scripts/build.cjs makes credits.html and CREDITS.md from this file. Every entry was found in a build's README, licence files, package.json or code; usedIn lists build slugs from builds.json, plus \"site\" for this portfolio. Text is plain, with `code` in backticks.",
+  "checked": "2026-12-17",
+  "groups": [
+    {
+      "id": "typefaces",
+      "title": "Typefaces",
+      "intro": "Every build, and this site, sets headings in Fraunces and text in Inter. Both are free under the SIL Open Font License 1.1. The water cycle lesson, the food safety app, the plant cell, Spot the Phish and this site host the font files themselves; the other builds load them from Google Fonts.",
+      "items": [
+        {
+          "name": "Fraunces",
+          "url": "https://github.com/undercasetype/Fraunces",
+          "by": "Undercase Type. Copyright The Fraunces Project Authors.",
+          "what": "Headings, quiz questions and numbers.",
+          "license": "SIL Open Font License 1.1",
+          "licenseUrl": "fonts/OFL-Fraunces.txt",
+          "usedIn": ["site", "brand-kit", "water-journey", "literacy-story", "food-safety-coach", "feedback-sim", "plant-cell-3d", "tidepool-catch", "spot-the-phish", "study-buddy"]
+        },
+        {
+          "name": "Inter",
+          "url": "https://github.com/rsms/inter",
+          "by": "Copyright The Inter Project Authors.",
+          "what": "Body text, labels and buttons.",
+          "license": "SIL Open Font License 1.1",
+          "licenseUrl": "fonts/OFL-Inter.txt",
+          "usedIn": ["site", "brand-kit", "water-journey", "literacy-story", "food-safety-coach", "feedback-sim", "plant-cell-3d", "tidepool-catch", "spot-the-phish", "study-buddy"]
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "title": "Code from other people",
+      "intro": "Only 3 builds include someone else's code. The rest are plain HTML, CSS and JavaScript written for the studio.",
+      "items": [
+        {
+          "name": "three.js 0.187.0",
+          "url": "https://github.com/mrdoob/three.js",
+          "by": "The three.js authors.",
+          "what": "Draws the 3D cell. Bundled into `dist/scene3d.js`, which loads only on devices that can show WebGL.",
+          "license": "MIT",
+          "licenseUrl": "https://github.com/mrdoob/three.js/blob/dev/LICENSE",
+          "usedIn": ["plant-cell-3d"]
+        },
+        {
+          "name": "scorm-again 3.7.2",
+          "url": "https://github.com/jcputney/scorm-again",
+          "by": "The scorm-again project.",
+          "what": "An independent SCORM 1.2 runtime, used as a second opinion in the test harness. Kept in `vendor/` for testing only: it isn't in the package learners get.",
+          "license": "MIT",
+          "licenseUrl": "https://github.com/jettonmeador/spot-the-phish/blob/main/vendor/scorm-again/LICENSE",
+          "usedIn": ["spot-the-phish"]
+        },
+        {
+          "name": "Anthropic TypeScript SDK",
+          "url": "https://github.com/anthropics/anthropic-sdk-typescript",
+          "by": "Anthropic.",
+          "what": "The Worker's connection to Claude. It runs on Cloudflare, never in the student's browser.",
+          "license": "Apache 2.0",
+          "licenseUrl": "https://github.com/anthropics/anthropic-sdk-typescript/blob/main/LICENSE",
+          "usedIn": ["study-buddy"]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data, standards and sources",
+      "intro": "Where a build teaches facts, these are the sources behind them. Each build's repo has the detail.",
+      "items": [
+        {
+          "name": "Our World in Data: Literacy rate",
+          "url": "https://ourworldindata.org/grapher/cross-country-literacy-rates",
+          "by": "Our World in Data, from UNESCO (1957) and other sources, with major processing by Our World in Data. Dataset updated 12 May 2026.",
+          "what": "Every number in the story. The download is kept unchanged in the repo, and `data/README.md` describes it.",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "usedIn": ["literacy-story"],
+          "detail": "https://github.com/jettonmeador/literacy-story/blob/main/data/README.md"
+        },
+        {
+          "name": "FDA Food Code 2022",
+          "url": "https://www.fda.gov/food/fda-food-code/food-code-2022",
+          "by": "US Food and Drug Administration.",
+          "what": "Every temperature and time rule, with its section and a quote in `CONTENT.md`.",
+          "license": "US federal government publication",
+          "usedIn": ["food-safety-coach"],
+          "detail": "https://github.com/jettonmeador/food-safety-coach/blob/main/CONTENT.md"
+        },
+        {
+          "name": "OpenStax Biology 2e, sections 4.3 and 4.4",
+          "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells",
+          "by": "OpenStax, Rice University.",
+          "what": "The science each part card is checked against, with Driouich et al. (2012) for the plant Golgi and BioNumbers entry 108542 for vacuole size.",
+          "license": "Cited as a source; no text reused",
+          "usedIn": ["plant-cell-3d"],
+          "detail": "https://github.com/jettonmeador/plant-cell-3d/blob/main/README.md"
+        },
+        {
+          "name": "12 sources on the Dust Bowl",
+          "by": "2 histories of the Dust Bowl, PBS American Experience and its companion sites, the National Weather Service, the USDA, the Oklahoma Historical Society and the Library of Congress.",
+          "what": "The reading was written for the studio, and every fact in it was checked against these. `SOURCES.md` lists them fact by fact, and where they disagree.",
+          "license": "Cited as sources; no text reused",
+          "usedIn": ["study-buddy"],
+          "detail": "https://github.com/jettonmeador/study-buddy/blob/main/SOURCES.md"
+        },
+        {
+          "name": "IMS and ADL SCORM 1.2 schemas",
+          "by": "IMS Global Learning Consortium (content packaging and metadata schemas, copyright 2001) and ADL.",
+          "what": "The schema files an LMS expects beside the manifest. They ship in the package, and the build checks the manifest against them.",
+          "license": "Distributed with the SCORM 1.2 standard",
+          "usedIn": ["spot-the-phish"],
+          "detail": "https://github.com/jettonmeador/spot-the-phish/tree/main/schemas"
+        },
+        {
+          "name": "Learning standards",
+          "by": "NGSS (MS-ESS2-4, MS-LS1-2) and the Common Core maths standards (4.NF.A.1, 4.NF.A.2, 4.NF.B.3).",
+          "what": "Named in the teacher guides so teachers can see where a build fits. Referenced, not reproduced.",
+          "license": "Referenced only",
+          "usedIn": ["water-journey", "plant-cell-3d", "tidepool-catch"]
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Services",
+      "intro": "One build talks to an outside service while it runs.",
+      "items": [
+        {
+          "name": "Claude (claude-haiku-5-5) and Cloudflare Workers",
+          "url": "https://www.anthropic.com/claude",
+          "by": "Anthropic, and Cloudflare.",
+          "what": "The live tutor. A Cloudflare Worker holds the API key and the budget; if it can't be reached, the page switches to Demo mode, which uses practice replies written ahead of time.",
+          "license": "Used under each provider's terms",
+          "usedIn": ["study-buddy"]
+        }
+      ]
+    },
+    {
+      "id": "made",
+      "title": "Illustrations and sound",
+      "intro": "What each build's pictures and sounds are, and where the repo doesn't say who made them.",
+      "items": [
+        {
+          "name": "Drawn in code",
+          "by": "Tideline Learning Studio.",
+          "what": "Inline SVG: the water cycle scene, the Dust Bowl header, the Spot the Phish story and tells, the literacy chart, the brand kit's illustration and logo, and this site's tideline. The plant cell is built from simple three.js shapes.",
+          "license": "Part of each build",
+          "usedIn": ["site", "brand-kit", "water-journey", "literacy-story", "plant-cell-3d", "spot-the-phish", "study-buddy"]
+        },
+        {
+          "name": "Sound made in the browser",
+          "by": "Tideline Learning Studio.",
+          "what": "The room sound and the game's effects and music are generated with Web Audio. There are no sound files.",
+          "license": "Part of each build",
+          "usedIn": ["feedback-sim", "tidepool-catch"]
+        },
+        {
+          "name": "Marcus and the meeting room",
+          "what": "Painted illustrations, cut out with rembg (MIT) by `tools/prepare_art.py`. The repo keeps the source images but doesn't record who made them.",
+          "license": "Not recorded in the repo",
+          "usedIn": ["feedback-sim"],
+          "gap": true
+        },
+        {
+          "name": "Pixel art sprites and tide pool background",
+          "what": "Cut from an art sheet at native size. The repo doesn't record who made the art sheet.",
+          "license": "Not recorded in the repo",
+          "usedIn": ["tidepool-catch"],
+          "gap": true
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Tools used to build and test",
+      "intro": "These run on the studio's machines and in GitHub Actions. None of them ships to learners.",
+      "items": [
+        { "name": "Playwright", "url": "https://github.com/microsoft/playwright", "by": "Microsoft.", "what": "Every build's browser tests and the brand check. This site's checks, thumbnails and share images too.", "license": "Apache 2.0", "licenseUrl": "https://github.com/microsoft/playwright/blob/main/LICENSE", "usedIn": ["site", "brand-kit", "water-journey", "literacy-story", "food-safety-coach", "feedback-sim", "plant-cell-3d", "tidepool-catch", "spot-the-phish", "study-buddy"] },
+        { "name": "axe-core", "url": "https://github.com/dequelabs/axe-core", "by": "Deque Systems.", "what": "Automated accessibility scans of every screen.", "license": "MPL 2.0", "licenseUrl": "https://github.com/dequelabs/axe-core/blob/develop/LICENSE", "usedIn": ["feedback-sim", "tidepool-catch", "spot-the-phish"] },
+        { "name": "esbuild", "url": "https://github.com/evanw/esbuild", "by": "The esbuild authors.", "what": "Bundles the plant cell's code and three.js.", "license": "MIT", "licenseUrl": "https://github.com/evanw/esbuild/blob/main/LICENSE.md", "usedIn": ["plant-cell-3d"] },
+        { "name": "Wrangler", "url": "https://github.com/cloudflare/workers-sdk", "by": "Cloudflare.", "what": "Runs and deploys the Study Buddy Worker.", "license": "MIT or Apache 2.0", "licenseUrl": "https://github.com/cloudflare/workers-sdk/blob/main/LICENSE-MIT", "usedIn": ["study-buddy"] }
+      ]
+    }
+  ],
+  "notes": [
+    "The builds' own code and writing don't have a licence file yet, so no reuse is granted by default.",
+    "Copyright years in the font licence files differ between builds (2018 or 2020 for Fraunces, 2016 or 2020 for Inter). This site's copies come from the water cycle lesson."
+  ]
+}

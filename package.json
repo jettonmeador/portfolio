@@ -5,12 +5,14 @@
   "description": "Tideline Learning Studio: Selected Work. A portfolio of nine learning tools, built from builds.json.",
   "scripts": {
     "build": "node scripts/build.cjs",
-    "check": "node scripts/check.cjs index.html work/*.html 404.html",
-    "test": "node scripts/build.cjs && node scripts/verify.cjs",
+    "check": "node scripts/check.cjs index.html credits.html work/*.html 404.html",
+    "test": "node scripts/build.cjs && node scripts/test-check-links.cjs && node scripts/verify.cjs",
     "shots": "node scripts/screenshots.cjs shots/ --full",
     "share": "node scripts/make-share-images.cjs",
     "capture": "node scripts/capture-builds.cjs",
-    "thumbnails": "node scripts/make-thumbnails.cjs"
+    "thumbnails": "node scripts/make-thumbnails.cjs",
+    "links": "node scripts/check-links.cjs",
+    "test:links": "node scripts/test-check-links.cjs"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

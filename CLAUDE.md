@@ -71,15 +71,18 @@ Save finished work to `main` unless told otherwise.
 
 ## This project: Tideline Learning Studio: Selected Work
 
-The studio's portfolio: a home page, a case study for each build, a 404 page, and (milestone 2) a Credits page. Copied unchanged from the brand kit: `CLAUDE.md` (above this line), `tokens.css`, `components.css`, `scripts/check.cjs`, the logo files and favicons. Don't edit the brand kit repo, or any build repo, from here.
+The studio's portfolio: a home page, a case study for each build, a Credits page and a 404 page. Copied unchanged from the brand kit: `CLAUDE.md` (above this line), `tokens.css`, `components.css`, `scripts/check.cjs`, the logo files and favicons. Don't edit the brand kit repo, or any build repo, from here.
 
 | File | What it is |
 | --- | --- |
 | `builds.json` | Every build: name, pitch, audience, skills, tools, live and repo addresses, last checked date, thumbnail alt text, key numbers, and the case study text. The order is the home page order. |
 | `site.json` | Site-wide settings, including **`allowSearchIndexing`**: the one switch for search engines. |
-| `scripts/build.cjs` | Builds `index.html`, `work/<slug>.html`, `404.html`, `sitemap.xml` and `robots.txt` from the two JSON files. Never edit those outputs by hand. |
+| `credits.json` | Everything the builds use from others, with licences. Builds `credits.html` and `CREDITS.md`. |
+| `scripts/build.cjs` | Builds `index.html`, `work/<slug>.html`, `credits.html`, `CREDITS.md`, `404.html`, `sitemap.xml` and `robots.txt` from the three JSON files. Never edit those outputs by hand. |
 | `site.css` | Site styles and the self-hosted fonts. Tokens only. |
 | `scripts/capture-builds.cjs`, `scripts/make-thumbnails.cjs` | Screenshot each build from a local clone (never the live site), then make the WebP thumbnails in `img/work/`. |
+| `scripts/check-links.cjs`, `scripts/test-check-links.cjs` | The link checker (updates `lastChecked`) and its local test. `.github/workflows/check-links.yml` runs it weekly. |
+| `DOMAIN.md` | Moving the site to a custom domain. Never add a `CNAME` file by hand. |
 | `scripts/make-share-images.cjs` | The 1200 × 630 link-preview images in `img/share/`. |
 | `scripts/verify.cjs` | Site checks (data, tags, links, headings, weight, motion, 404), then the brand check on every page. `npm test` runs the build and this. |
 | `scripts/screenshots.cjs` | Laptop and phone screenshots of every page, to look at by eye. |
@@ -89,7 +92,10 @@ Project rules on top of the brand rules:
 - **Every claim in a case study must match the build's repo.** Write from its README, TEST-PLAN, code and commit history, and list the files in `evidence`. Use real numbers only. Where there are no learner results (these are sample builds for a fictional studio), say what a pilot would measure; never invent results.
 - First person singular in the case studies and "How I build": the work is presented as one designer's.
 - Text fields in `builds.json` are plain text with `code` in backticks. Straight quotes become curly ones in the build.
-- Thumbnails are the stars: 16:10, from a local run, in the state that tells the build's story. Cards use the 640 and 1024 widths; case studies add 1600. Budgets are in `scripts/verify.cjs`.
+- Thumbnails are the stars: 16:10, from a local run, in the state that tells the build's story. Cards use the 640 and 1024 widths; case studies add 1600. On phones (700px and under) cards use a 4:3 crop set in `PHONE_CROPS`; one alt text must be true for both. Budgets are in `scripts/verify.cjs`.
+- Three dates per build: `lastChecked` belongs to the link checker, `factsChecked` changes only when the case study is re-checked against the repo, `captured` only when the thumbnail is retaken.
+- Credits name projects and organisations, not people; keep the site free of personal names. Anything a repo doesn't record (who made an artwork) is marked "Not recorded", never guessed.
+- Never contact the live sites from a working session: the link checker runs against real addresses only in GitHub Actions or when asked.
 - Fonts are self-hosted (`fonts/`, SIL OFL) instead of the Google Fonts snippet: fewer connections on a phone, and no third-party requests.
 - Teal and gold sparingly: gold for the sun, the shells in the hero, accent rules and the current nav item.
 - The hero illustration is generated in `scripts/build.cjs` (`heroArt()`), colored by classes in `site.css`. It drifts slowly only when the visitor hasn't asked for reduced motion.

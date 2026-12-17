@@ -15,13 +15,15 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.json'), 'utf8'));
 const { builds } = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds.json'), 'utf8'));
+const credits = JSON.parse(fs.readFileSync(path.join(ROOT, 'credits.json'), 'utf8'));
 const SITE = site.siteUrl.replace(/\/?$/, '/');
 const BASE_PATH = new URL(SITE).pathname; // e.g. /portfolio/
 const THUMB_SIZES = [640, 1024, 1600];
+const PHONE_SIZES = [640, 960]; // 4:3 phone crops, used by the cards on screens up to 700px wide
 
 // ---------- Helpers ----------
 // Curly apostrophes and quotes for text written with straight ones.
-const smart = s => String(s).replace(/(\w)'(\w)/g, '$1\u2019$2').replace(/"([^"]*)"/g, '\u201c$1\u201d');
+const smart = s => String(s).replace(/(\w)'(\w)/g, '$1\u2019$2').replace(/(\ws)'(?=[\s.,;:)]|$)/g, '$1\u2019').replace(/"([^"]*)"/g, '\u201c$1\u201d');
 const esc = s => smart(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Text fields allow `code` in backticks and nothing else.
 const text = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -150,9 +152,10 @@ function footer(prefix) {
     </div>
     <ul class="site-foot__links tl-small">
       <li><a href="${prefix}index.html#work">Selected work</a></li>
+      <li><a href="${prefix}credits.html">Credits</a></li>
       <li><a href="${site.github}">GitHub</a></li>
     </ul>
-    <p class="site-foot__meta tl-fine">Built from one data file, with no frameworks. Last updated ${longDate(site.lastUpdated)}.</p>
+    <p class="site-foot__meta tl-fine">Built from 3 small data files, with no frameworks. Last updated ${longDate(site.lastUpdated)}.</p>
   </div>
 </footer>`;
 }
@@ -182,7 +185,7 @@ const capital = s => s[0].toUpperCase() + s.slice(1);
 
 function card(b, i) {
   return `<li class="work-card">
-  <div class="work-card__media">${thumb(b, '', '(min-width: 1100px) 360px, (min-width: 700px) 46vw, 92vw', { eager: i < 1, cls: 'work-card__img', widths: [640, 1024] })}</div>
+  <div class="work-card__media"><picture><source media="(max-width: 700px)" srcset="${PHONE_SIZES.map(w => `img/work/${b.slug}-phone-${w}.webp ${w}w`).join(', ')}" sizes="calc(100vw - 32px)" width="1200" height="900">${thumb(b, '', '(min-width: 1100px) 360px, (min-width: 701px) 46vw, 92vw', { eager: i < 1, cls: 'work-card__img', widths: [640, 1024] })}</picture></div>
   <p class="work-card__kicker">${esc(b.audience)}</p>
   <h3 class="work-card__title"><a class="work-card__link" href="work/${b.slug}.html">${esc(b.name)}</a></h3>
   <p class="work-card__pitch">${esc(b.pitch)}</p>
@@ -248,7 +251,8 @@ ${PRINCIPLES.map(([t, d], i) => `      <li class="how__item"><span class="how__n
     <div class="about__text">
       <p class="about__lead">Tideline Learning Studio is the name I build under: a small learning design studio for teachers, instructional designers and corporate trainers.</p>
       <p>The studio, its clients and their learners are fictional, so these are sample projects. The code, the tests and the live builds are real, and so is every number in the case studies. None of the builds has met real learners yet, so instead of results I haven’t got, each case study says what I’d measure in a pilot.</p>
-      <p>This site is built the same way as the work: one data file, no frameworks, and the studio’s brand check at laptop and phone sizes. All the code is <a href="${site.github}">on GitHub</a>.</p>
+      <p>This site is built the same way as the work: 3 small data files, no frameworks, and the studio’s brand check at laptop and phone sizes. All the code is <a href="${site.github}">on GitHub</a>.</p>
+      <p class="about__contact"><span class="tl-label">Contact</span> To talk about a project or any of these builds, start with <a href="${site.github}">my GitHub profile</a>.</p>
     </div>
   </div>
 </section>`,
@@ -286,7 +290,7 @@ function caseStudy(b, i) {
 
   <figure class="wrap case__figure">
     <div class="case__frame">${thumb(b, p, '(min-width: 1200px) 1100px, 94vw', { eager: true, cls: 'case__img' })}</div>
-    <figcaption class="tl-small">Captured from a local run of the build’s own code, ${longDate(b.lastChecked)}.</figcaption>
+    <figcaption class="tl-small">Captured from a local run of the build’s own code, ${longDate(b.captured)}.</figcaption>
   </figure>
 
   <div class="wrap">
@@ -303,7 +307,8 @@ ${b.numbers.map(n => `      <div class="case__number"><dt>${esc(n.label)}</dt><d
         <div><dt>Tools</dt><dd>${b.tools.map(esc).join(', ')}</dd></div>
         <div><dt>Live build</dt><dd><a href="${b.live}">${esc(shortUrl(b.live))}</a></dd></div>
         <div><dt>Code</dt><dd><a href="${b.repo}">${esc(shortUrl(b.repo))}</a></dd></div>
-        <div><dt>Facts last checked</dt><dd>${longDate(b.lastChecked)}</dd></div>
+        <div><dt>Facts checked</dt><dd>${longDate(b.factsChecked)}</dd></div>
+        <div><dt>Links checked</dt><dd>${longDate(b.lastChecked)}</dd></div>
       </dl>
     </aside>
 
@@ -355,9 +360,78 @@ ${builds.map(b => `    <li><a href="${p}work/${b.slug}.html">${esc(b.name)}</a> 
   });
 }
 
+// ---------- Credits ----------
+const buildName = slug => slug === 'site' ? 'This site' : (builds.find(b => b.slug === slug) || {}).name;
+for (const g of credits.groups) for (const it of g.items) for (const u of it.usedIn) if (!buildName(u)) throw new Error(`credits.json: "${it.name}" lists unknown build "${u}"`);
+const isLocal = u => !/^https?:/.test(u);
+
+function creditsPage() {
+  return page({
+    rel: 'credits.html',
+    title: `Credits · ${site.title}`,
+    description: 'The typefaces, code, data, sources and services the nine Tideline builds and this site use, with their licences.',
+    image: 'img/share/home.jpg',
+    imageAlt: 'Tideline Learning Studio: Selected work.',
+    current: 'credits',
+    body: p => `<div class="wrap credits">
+  <header class="credits__head">
+    <p class="tl-label">Credits</p>
+    <h1 class="tl-h1">Credits and licences</h1>
+    <p class="tl-lead">The typefaces, code, data, sources and services behind the ${builds.length} builds and this site, found in each build’s README, licence files, package list and code. Last checked ${longDate(credits.checked)}.</p>
+    <nav aria-label="On this page"><ul class="credits__toc" role="list">${credits.groups.map(g => `<li><a href="#${g.id}">${esc(g.title)}</a></li>`).join('')}<li><a href="#notes">Notes</a></li></ul></nav>
+  </header>
+${credits.groups.map(g => `  <section class="credits__group" id="${g.id}" aria-labelledby="${g.id}-h">
+    <div class="credits__group-head">
+      <h2 id="${g.id}-h" class="tl-h2">${esc(g.title)}</h2>
+      <p>${text(g.intro)}</p>
+    </div>
+    <ul class="credits__list" role="list">
+${g.items.map(it => `      <li class="credit">
+        <h3 class="credit__name">${it.url ? `<a href="${it.url}">${esc(it.name)}</a>` : esc(it.name)}${it.gap ? ' <span class="tl-tag credit__gap">Not recorded</span>' : ''}</h3>
+        ${it.by ? `<p class="credit__by">${text(it.by)}</p>` : ''}
+        <p class="credit__what">${text(it.what)}</p>
+        <dl class="credit__meta">
+          <div><dt>Licence</dt><dd>${it.licenseUrl ? `<a href="${isLocal(it.licenseUrl) ? p + it.licenseUrl : it.licenseUrl}">${esc(it.license)}</a>` : esc(it.license)}</dd></div>
+          <div><dt>Used in</dt><dd>${it.usedIn.map(u => u === 'site' ? 'This site' : `<a href="${p}work/${u}.html">${esc(buildName(u))}</a>`).join(', ')}</dd></div>
+          ${it.detail ? `<div><dt>Details</dt><dd><a href="${it.detail}">${esc(it.detail.split('/').slice(-1)[0] || 'In the repo')}</a> in the repo</dd></div>` : ''}
+        </dl>
+      </li>`).join('\n')}
+    </ul>
+  </section>`).join('\n')}
+  <section class="credits__group" id="notes" aria-labelledby="notes-h">
+    <div class="credits__group-head"><h2 id="notes-h" class="tl-h2">Notes</h2></div>
+    <div class="tl-callout credits__notes">
+      <span class="tl-callout__title">Good to know</span>
+      ${credits.notes.map(n => `<p>${text(n)}</p>`).join('\n      ')}
+    </div>
+  </section>
+</div>`,
+  });
+}
+
+function creditsMd() {
+  const link = (label, url) => url ? `[${label}](${url})` : label;
+  const used = it => it.usedIn.map(u => u === 'site' ? 'this site' : `[${buildName(u)}](${pageUrl(`work/${u}.html`)})`).join(', ');
+  return `# Credits
+
+The typefaces, code, data, sources and services the ${builds.length} Tideline builds and this site use, with their licences. Generated from \`credits.json\` by \`scripts/build.cjs\`: edit that file, not this one. The same list is on the site at ${pageUrl('credits.html')}. Last checked ${longDate(credits.checked)}.
+
+${credits.groups.map(g => `## ${g.title}
+
+${smart(g.intro)}
+
+${g.items.map(it => `- **${link(it.name, it.url)}**${it.gap ? ' (maker not recorded)' : ''}. ${it.by ? smart(it.by) + ' ' : ''}${smart(it.what)}
+  Licence: ${link(it.license, it.licenseUrl)}. Used in: ${used(it)}.${it.detail ? ` Details: ${it.detail}` : ''}`).join('\n')}`).join('\n\n')}
+
+## Notes
+
+${credits.notes.map(n => `- ${smart(n)}`).join('\n')}
+`;
+}
+
 // ---------- Sitemap and robots ----------
 function sitemap() {
-  const urls = [{ loc: SITE, lastmod: site.lastUpdated }, ...builds.map(b => ({ loc: pageUrl(`work/${b.slug}.html`), lastmod: b.lastChecked }))];
+  const urls = [{ loc: SITE, lastmod: site.lastUpdated }, ...builds.map(b => ({ loc: pageUrl(`work/${b.slug}.html`), lastmod: [b.factsChecked, b.lastChecked].sort().pop() })), { loc: pageUrl('credits.html'), lastmod: credits.checked }];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}
@@ -376,7 +450,7 @@ Sitemap: ${SITE}sitemap.xml
 }
 
 // ---------- Write ----------
-const out = [['index.html', home()], ['404.html', notFound()], ['sitemap.xml', sitemap()], ['robots.txt', robots()]];
+const out = [['index.html', home()], ['credits.html', creditsPage()], ['CREDITS.md', creditsMd()], ['404.html', notFound()], ['sitemap.xml', sitemap()], ['robots.txt', robots()]];
 builds.forEach((b, i) => out.push([`work/${b.slug}.html`, caseStudy(b, i)]));
 fs.mkdirSync(path.join(ROOT, 'work'), { recursive: true });
 // Remove case studies for builds no longer in builds.json.

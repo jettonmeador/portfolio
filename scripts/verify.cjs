@@ -26,9 +26,9 @@ const { start, ROOT } = require('./lib/server.cjs');
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.json'), 'utf8'));
 const { builds } = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds.json'), 'utf8'));
 const SITE = site.siteUrl.replace(/\/?$/, '/');
-const PAGES = ['index.html', ...builds.map(b => `work/${b.slug}.html`), '404.html'];
+const PAGES = ['index.html', 'credits.html', ...builds.map(b => `work/${b.slug}.html`), '404.html'];
 const PHONE_BUDGET_KB = 450;      // everything a 3x phone loads on arrival, lazy images it fetches early included
-const THUMB_BUDGET_KB = { 640: 40, 1024: 70, 1600: 130 };
+const THUMB_BUDGET_KB = { 640: 40, 1024: 70, 1600: 130, 'phone-640': 40, 'phone-960': 70 };
 
 let failures = 0;
 const ok = (cond, msg) => { if (cond) console.log('  ok   ' + msg); else { failures++; console.log('  FAIL ' + msg); } };
@@ -37,14 +37,14 @@ const kb = rel => fs.statSync(path.join(ROOT, rel)).size / 1024;
 
 // ---------- 1. Data ----------
 console.log('builds.json');
-const REQUIRED = ['slug', 'number', 'name', 'pitch', 'audience', 'audienceGroup', 'skills', 'tools', 'live', 'repo', 'lastChecked', 'thumbnail', 'numbers', 'problem', 'decision', 'build', 'hard', 'failedFirst', 'result', 'pilot', 'evidence'];
+const REQUIRED = ['slug', 'number', 'name', 'pitch', 'audience', 'audienceGroup', 'skills', 'tools', 'live', 'repo', 'lastChecked', 'factsChecked', 'captured', 'thumbnail', 'numbers', 'problem', 'decision', 'build', 'hard', 'failedFirst', 'result', 'pilot', 'evidence'];
 const slugs = new Set();
 for (const b of builds) {
   const missing = REQUIRED.filter(k => b[k] === undefined || (Array.isArray(b[k]) && !b[k].length) || b[k] === '');
   ok(!missing.length, `${b.slug}: all fields present${missing.length ? ` (missing ${missing.join(', ')})` : ''}`);
   ok(!slugs.has(b.slug), `${b.slug}: slug is unique`); slugs.add(b.slug);
   ok(b.live === `https://jettonmeador.github.io/${b.slug}/` && b.repo === `https://github.com/jettonmeador/${b.slug}`, `${b.slug}: live and repo addresses follow the pattern`);
-  ok(/^\d{4}-\d{2}-\d{2}$/.test(b.lastChecked) && !isNaN(Date.parse(b.lastChecked)), `${b.slug}: last checked date is a real date`);
+  for (const k of ['lastChecked', 'factsChecked', 'captured']) ok(/^\d{4}-\d{2}-\d{2}$/.test(b[k]) && !isNaN(Date.parse(b[k])), `${b.slug}: ${k} is a real date`);
   ok(b.pitch.length <= 160, `${b.slug}: pitch is one line (${b.pitch.length} characters)`);
   ok(b.thumbnail.alt && b.thumbnail.alt.length > 30, `${b.slug}: thumbnail has descriptive alt text`);
   for (const [w, max] of Object.entries(THUMB_BUDGET_KB)) {
@@ -60,7 +60,7 @@ for (const b of builds) {
 console.log('\nsitemap.xml and robots.txt');
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-const expected = [SITE, ...builds.map(b => `${SITE}work/${b.slug}.html`)];
+const expected = [SITE, `${SITE}credits.html`, ...builds.map(b => `${SITE}work/${b.slug}.html`)];
 ok(expected.every(u => locs.includes(u)) && locs.length === expected.length, `sitemap lists the ${expected.length} pages and not the 404`);
 const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
 ok(robots.includes(`Sitemap: ${SITE}sitemap.xml`) && !/^Disallow:\s*\/\s*$/m.test(robots), 'robots.txt points to the sitemap and blocks nothing');

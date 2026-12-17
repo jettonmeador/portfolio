@@ -1,5 +1,5 @@
 {
-  "about": "Every build on the site. Each page (home grid, case study, sitemap, share images) is made from this file by scripts/build.cjs. To add a build, add one entry to builds, add its thumbnail with scripts/capture-builds.cjs and scripts/make-thumbnails.cjs, then run npm run build. The order here is the order on the home page. Text fields allow `code` in backticks; everything else is plain text.",
+  "about": "Every build on the site. Each page (home grid, case study, sitemap, share images) is made from this file by scripts/build.cjs. To add a build, add one entry to builds, add its thumbnail with scripts/capture-builds.cjs and scripts/make-thumbnails.cjs, then run npm run build. The order here is the order on the home page. Dates: lastChecked is when the live and repo links last passed scripts/check-links.cjs (the weekly workflow updates it), factsChecked is when the case study was last checked against its repo, and captured is when the thumbnail was taken. Text fields allow `code` in backticks; everything else is plain text.",
   "builds": [
     {
       "slug": "plant-cell-3d",
@@ -13,8 +13,10 @@
       "live": "https://jettonmeador.github.io/plant-cell-3d/",
       "repo": "https://github.com/jettonmeador/plant-cell-3d",
       "lastChecked": "2026-12-17",
+      "factsChecked": "2026-12-17",
+      "captured": "2026-12-17",
       "thumbnail": {
-        "alt": "The Inside a plant cell app: a cut-open 3D cell with its green wall, pink nucleus and pale blue vacuole, beside the Explore panel and the parts list."
+        "alt": "The Inside a plant cell app: a cut-open 3D cell with its green wall, pink nucleus and pale blue vacuole."
       },
       "numbers": [
         { "value": "12", "label": "cell parts, each with its own card" },
@@ -64,8 +66,10 @@
       "live": "https://jettonmeador.github.io/feedback-sim/",
       "repo": "https://github.com/jettonmeador/feedback-sim",
       "lastChecked": "2026-12-17",
+      "factsChecked": "2026-12-17",
+      "captured": "2026-12-17",
       "thumbnail": {
-        "alt": "The Halden conversation: Marcus, arms folded, at his desk, with the Trust and Clarity meters above him and three possible replies below."
+        "alt": "The Halden conversation: Marcus at his desk saying the client loved the hero animation, with possible replies below."
       },
       "numbers": [
         { "value": "6,269", "label": "possible paths, every one played by the story check" },
@@ -114,8 +118,10 @@
       "live": "https://jettonmeador.github.io/food-safety-coach/",
       "repo": "https://github.com/jettonmeador/food-safety-coach",
       "lastChecked": "2026-12-17",
+      "factsChecked": "2026-12-17",
+      "captured": "2026-12-17",
       "thumbnail": {
-        "alt": "Three phone screens from Hot & Cold: the Today screen with a 6-question round, a thermometer question set to 60°F, and Not quite feedback showing the safe range of 33°F to 41°F."
+        "alt": "Phone screens from Hot & Cold: a thermometer question set to 60°F, and Not quite feedback showing the safe range of 33°F to 41°F."
       },
       "numbers": [
         { "value": "61", "label": "questions across 10 topics, every number sourced" },
@@ -164,6 +170,8 @@
       "live": "https://jettonmeador.github.io/tidepool-catch/",
       "repo": "https://github.com/jettonmeador/tidepool-catch",
       "lastChecked": "2026-12-17",
+      "factsChecked": "2026-12-17",
+      "captured": "2026-12-17",
       "thumbnail": {
         "alt": "Tidepool Catch in play: a pixel-art hermit crab with a basket on the sand of a tide pool, shells with fraction tags falling around it, and the target 1/2 in the top bar."
       },
@@ -214,8 +222,10 @@
       "live": "https://jettonmeador.github.io/study-buddy/",
       "repo": "https://github.com/jettonmeador/study-buddy",
       "lastChecked": "2026-12-17",
+      "factsChecked": "2026-12-17",
+      "captured": "2026-12-17",
       "thumbnail": {
-        "alt": "Study Buddy: an illustrated dust storm over a farmhouse above the reading on the left, and on the right the chat, where the tutor starts a quiz and cites paragraph 1."
+        "alt": "Study Buddy's chat in demo mode, where the tutor starts a quiz on the Dust Bowl reading and cites paragraph 1."
       },
       "numbers": [
         { "value": "10", "label": "tricky student messages tested against the live tutor" },
@@ -263,8 +273,10 @@
       "live": "https://jettonmeador.github.io/spot-the-phish/",
       "repo": "https://github.com/jettonmeador/spot-the-phish",
       "lastChecked": "2026-12-17",
+      "factsChecked": "2026-12-17",
+      "captured": "2026-12-17",
       "thumbnail": {
-        "alt": "Spot the Phish, part 3 of 4: a practice inbox for the fictional Harborview Credit Union, with an email open and Mark as safe and Report phishing buttons."
+        "alt": "Spot the Phish, part 3 of 4: a practice inbox for the fictional Harborview Credit Union, with an email open."
       },
       "numbers": [
         { "value": "8", "label": "practice emails: 5 phishing, 3 safe" },
@@ -312,8 +324,10 @@
       "live": "https://jettonmeador.github.io/water-journey/",
       "repo": "https://github.com/jettonmeador/water-journey",
       "lastChecked": "2026-12-17",
+      "factsChecked": "2026-12-17",
+      "captured": "2026-12-17",
       "thumbnail": {
-        "alt": "The journey of a water droplet, stage 5 of 7: the droplet runs down a mountain into a river, beside the Running downhill text card."
+        "alt": "The journey of a water droplet, stage 5 of 7: the droplet runs down a mountain into a river."
       },
       "numbers": [
         { "value": "7", "label": "stages, each 60 words or fewer" },
@@ -362,8 +376,10 @@
       "live": "https://jettonmeador.github.io/literacy-story/",
       "repo": "https://github.com/jettonmeador/literacy-story",
       "lastChecked": "2026-12-17",
+      "factsChecked": "2026-12-17",
+      "captured": "2026-12-17",
       "thumbnail": {
-        "alt": "Two centuries of learning to read, step 4 of 5: a line chart of literacy rates with India highlighted against Italy, Mexico and the world average, beside the step text."
+        "alt": "Two centuries of learning to read, step 4 of 5: a line chart of literacy rates with India highlighted against Italy, Mexico and the world average."
       },
       "numbers": [
         { "value": "19", "label": "numbers on the page, each traced to a CSV row" },
@@ -411,8 +427,10 @@
       "live": "https://jettonmeador.github.io/brand-kit/",
       "repo": "https://github.com/jettonmeador/brand-kit",
       "lastChecked": "2026-12-17",
+      "factsChecked": "2026-12-17",
+      "captured": "2026-12-17",
       "thumbnail": {
-        "alt": "The Tideline brand kit style guide: the headline Lessons that land, one clear idea at a time, beside a calm illustration of a sailboat on teal waves under a gold sun."
+        "alt": "The Tideline brand kit style guide, opening with the headline Lessons that land, one clear idea at a time."
       },
       "numbers": [
         { "value": "92", "label": "design tokens, the only place colors live" },
